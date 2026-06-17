@@ -5,7 +5,27 @@ on:
     - cron: "0 12 * * *" # Runs daily at noon
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
 jobs:
-  call-no-response-workflow:
-    uses: FossifyOrg/.github/.github/workflows/no-response.yml@main
-    secrets: inherit
+  noResponse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: naveensingh/stale@v9.2.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          days-before-stale: -1
+          days-before-close: 14
+          days-before-issue-close: 14
+          days-before-pr-close: 14
+          only-labels: waiting for author
+          stale-issue-label: waiting for author
+          stale-pr-label: waiting for author
+          close-issue-label: invalid
+          remove-stale-when-updated: false
+          ignore-updates: true
+          close-issue-message: This issue was automatically closed due to inactivity and/or lack of response from the author. If additional information becomes available, please leave a comment to reopen the issue.
+          close-pr-message: This pull request was automatically closed due to inactivity and/or lack of response from the author. If you have further updates or additional information, please comment or reopen the PR to continue.
